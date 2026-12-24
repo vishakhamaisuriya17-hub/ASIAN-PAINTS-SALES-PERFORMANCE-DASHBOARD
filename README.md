@@ -12,7 +12,11 @@
 
 An interactive **Power BI** report that analyses sales, profit, targets, products, dealers and inventory across India.
 
-**Author:** [Vishakha Maisuriya](https://github.com/vishakhamaisuriya17-hub) · **Tools:** Power BI Desktop, Power Query, DAX · **Data:** CSV files, 2022 to 2025
+👤 **Author:** [Vishakha Maisuriya](https://github.com/vishakhamaisuriya17-hub)
+
+🛠️ **Tools:** Power BI Desktop, Power Query, DAX
+
+📂 **Data:** CSV files, 2022 to 2025
 
 > Academic / portfolio project built on sample data. It is not official Asian Paints data and is not affiliated with the company.
 
@@ -1083,10 +1087,22 @@ Suggested repository layout:
 
 **Vishakha Maisuriya**
 
-GitHub: [vishakhamaisuriya17-hub](https://github.com/vishakhamaisuriya17-hub)
+🐙 GitHub: [vishakhamaisuriya17-hub](https://github.com/vishakhamaisuriya17-hub)
+
+📧 Email: [vishakhamaisuriya17@gmail.com](mailto:vishakhamaisuriya17@gmail.com)
+
+💼 LinkedIn: [vishakha-maisuriya](https://www.linkedin.com/in/vishakha-maisuriya-a41250454)
 
 ---
 
 ## 🌐 Repository Link
 
 🔗 [https://github.com/vishakhamaisuriya17-hub/ASIAN-PAINTS-SALES-PERFORMANCE-DASHBOARD](https://github.com/vishakhamaisuriya17-hub/ASIAN-PAINTS-SALES-PERFORMANCE-DASHBOARD)
+
+---
+
+<div align="center">
+
+⭐ If you found this project useful, consider giving it a star!
+
+</div>
