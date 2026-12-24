@@ -1062,6 +1062,6 @@ GitHub: [vishakhamaisuriya17-hub](https://github.com/vishakhamaisuriya17-hub)
 
 ## Repository Link
 
-🔗 [https://github.com/vishakhamaisuriya17-hub/ASIAN-PAINTS-SALES-PERFORMANCE-DASHBOARD](https://github.com/vishakhamaisuriya17-hub/ASIAN-PAINTS-SALES-PERFORMANCE-DASHBOARD)
+🔗 [https://github.com/vishakhamaisuriya17-hub/ASIAN-PAINTS-SALES-PERFORMANCE-DASHBOARD](https://github.com/vishakhamaisuriya17-hub/ASIAN-PAINTS-SALES-PERFORMANCE-DASHBOARD.git)
 
 
