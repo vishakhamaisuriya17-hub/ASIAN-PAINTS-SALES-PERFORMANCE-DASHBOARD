@@ -217,120 +217,144 @@ erDiagram
 
 ## Data Dictionary
 
+What each table and column means, in simple words.
+
 ### FactSales
 
-| Column | Type | Unique values | Example |
-|---|---|---:|---|
-| `InvoiceID` | Text | 300,000 | INV0000001 |
-| `DateKey` | Whole number | 1,461 | 20250409 |
-| `ProductID` | Text | 500 | P0094 |
-| `DealerID` | Text | 5,000 | D00091 |
-| `CustomerID` | Text | 95,085 | C063749 |
-| `RegionID` | Whole number | 150 | 39 |
-| `Quantity` | Whole number | 49 | 30 |
-| `SalesAmount` | Whole number | 49,373 | 40556 |
-| `DiscountAmount` | Decimal | 300,000 | 5116.160914843019 |
-| `NetSales` | Decimal | 300,000 | 35439.83908515698 |
-| `CostAmount` | Decimal | 300,000 | 24609.72711810209 |
-| `ProfitAmount` | Decimal | 300,000 | 10830.111967054889 |
+Every sale made. This is the main table.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `InvoiceID` | Text | Unique number of each sale |
+| `DateKey` | Whole number | Date written as YYYYMMDD |
+| `ProductID` | Text | Code of the product |
+| `DealerID` | Text | Code of the dealer |
+| `CustomerID` | Text | Code of the customer |
+| `RegionID` | Whole number | Code of the location |
+| `Quantity` | Whole number | Number of units sold |
+| `SalesAmount` | Whole number | Sale value before discount (₹) |
+| `DiscountAmount` | Decimal | Discount given (₹) |
+| `NetSales` | Decimal | Sale value after discount (₹) |
+| `CostAmount` | Decimal | Cost of the goods sold (₹) |
+| `ProfitAmount` | Decimal | Net sales minus cost (₹) |
 
 ### FactTargets
 
-| Column | Type | Unique values | Example |
-|---|---|---:|---|
-| `DateKey` | Whole number | 1,461 | 20240325 |
-| `RegionID` | Whole number | 150 | 133 |
-| `ProductID` | Text | 500 | P0359 |
-| `RevenueTarget` | Whole number | 29,901 | 58765 |
-| `ProfitTarget` | Whole number | 29,539 | 853685 |
+What the business planned to achieve.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `DateKey` | Whole number | Date written as YYYYMMDD |
+| `RegionID` | Whole number | Code of the location |
+| `ProductID` | Text | Code of the product |
+| `RevenueTarget` | Whole number | Planned revenue (₹) |
+| `ProfitTarget` | Whole number | Planned profit (₹) |
 
 ### FactInventory
 
-| Column | Type | Unique values | Example |
-|---|---|---:|---|
-| `InventoryID` | Text | 100,000 | I000001 |
-| `DateKey` | Whole number | 1,461 | 20230614 |
-| `ProductID` | Text | 500 | P0421 |
-| `RegionID` | Whole number | 150 | 3 |
-| `OpeningStock` | Whole number | 4,900 | 4598 |
-| `ClosingStock` | Whole number | 3,950 | 1670 |
+How much stock was available.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `InventoryID` | Text | Unique number of each stock record |
+| `DateKey` | Whole number | Date written as YYYYMMDD |
+| `ProductID` | Text | Code of the product |
+| `RegionID` | Whole number | Code of the location |
+| `OpeningStock` | Whole number | Units at the start |
+| `ClosingStock` | Whole number | Units at the end |
 
 ### FactDealerVisits
 
-| Column | Type | Unique values | Example |
-|---|---|---:|---|
-| `VisitID` | Text | 100,000 | V0000001 |
-| `DateKey` | Whole number | 1,461 | 20220122 |
-| `DealerID` | Text | 5,000 | D02020 |
-| `SalesRepID` | Whole number | 8,999 | 9858 |
-| `VisitType` | Text | 4 | Training |
-| `RevenueGenerated` | Whole number | 78,643 | 52378 |
+Visits made to dealers.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `VisitID` | Text | Unique number of each dealer visit |
+| `DateKey` | Whole number | Date written as YYYYMMDD |
+| `DealerID` | Text | Code of the dealer |
+| `SalesRepID` | Whole number | Code of the sales representative |
+| `VisitType` | Text | Purpose of the visit |
+| `RevenueGenerated` | Whole number | Revenue recorded for the visit (₹) |
 
 ### DimDate
 
-| Column | Type | Unique values | Example |
-|---|---|---:|---|
-| `DateKey` | Whole number | 1,461 | 20220101 |
-| `Date` | Date | 1,461 | 2022-01-01 |
-| `Year` | Whole number | 4 | 2022 |
-| `Quarter` | Whole number | 4 | 1 |
-| `Month` | Whole number | 12 | 1 |
-| `MonthName` | Text | 12 | January |
+Calendar used to filter by date.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `DateKey` | Whole number | Date written as YYYYMMDD |
+| `Date` | Date | Calendar date |
+| `Year` | Whole number | Calendar year |
+| `Quarter` | Whole number | Quarter of the year (1 to 4) |
+| `Month` | Whole number | Month number (1 to 12) |
+| `MonthName` | Text | Name of the month |
 
 ### DimProduct
 
-| Column | Type | Unique values | Example |
-|---|---|---:|---|
-| `ProductID` | Text | 500 | P0001 |
-| `ProductName` | Text | 500 | Asian Paint Product 1 |
-| `Category` | Text | 7 | Industrial Coating |
-| `SubCategory` | Text | 3 | Economy |
+Details of each product.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `ProductID` | Text | Code of the product |
+| `ProductName` | Text | Name of the product |
+| `Category` | Text | Product group |
+| `SubCategory` | Text | Economy, Standard or Premium |
 
 ### ProductCostMaster
 
-| Column | Type | Unique values | Example |
-|---|---|---:|---|
-| `ProductID` | Text | 500 | P0001 |
-| `ManufacturingCost` | Whole number | 480 | 4895 |
-| `PackagingCost` | Whole number | 313 | 42 |
-| `TransportationCost` | Whole number | 396 | 284 |
+Cost details of each product.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `ProductID` | Text | Code of the product |
+| `ManufacturingCost` | Whole number | Cost to make the product (₹) |
+| `PackagingCost` | Whole number | Cost to pack the product (₹) |
+| `TransportationCost` | Whole number | Cost to transport the product (₹) |
 
 ### DimDealer
 
-| Column | Type | Unique values | Example |
-|---|---|---:|---|
-| `DealerID` | Text | 5,000 | D00001 |
-| `DealerName` | Text | 4,647 | Koshy-Radhakrishnan |
-| `DealerType` | Text | 5 | Retail |
-| `City` | Text | 316 | Naihati |
-| `State` | Text | 28 | Punjab |
+Details of each dealer.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `DealerID` | Text | Code of the dealer |
+| `DealerName` | Text | Name of the dealer |
+| `DealerType` | Text | Retail, Distributor, Silver, Gold or Premium |
+| `City` | Text | City name |
+| `State` | Text | State name |
 
 ### DimCustomer
 
-| Column | Type | Unique values | Example |
-|---|---|---:|---|
-| `CustomerID` | Text | 100,000 | C000001 |
-| `CustomerName` | Text | 84,069 | Madhavi Saran |
-| `CustomerType` | Text | 5 | Individual |
+Details of each customer.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `CustomerID` | Text | Code of the customer |
+| `CustomerName` | Text | Name of the customer |
+| `CustomerType` | Text | Individual, Corporate, Builder, Contractor or Architect |
 
 ### DimRegion
 
-| Column | Type | Unique values | Example |
-|---|---|---:|---|
-| `RegionID` | Whole number | 150 | 1 |
-| `Region` | Text | 5 | West |
-| `Zone` | Text | 3 | A |
-| `State` | Text | 28 | Tamil Nadu |
-| `City` | Text | 119 | South Dumdum |
+Details of each location.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `RegionID` | Whole number | Code of the location |
+| `Region` | Text | North, South, East, West or Central |
+| `Zone` | Text | Zone A, B or C |
+| `State` | Text | State name |
+| `City` | Text | City name |
 
 ### MarketingCampaigns
 
-| Column | Type | Unique values | Example |
-|---|---|---:|---|
-| `CampaignID` | Text | 1,000 | M0001 |
-| `CampaignName` | Text | 1,000 | Campaign 1 |
-| `Budget` | Whole number | 1,000 | 921204 |
-| `Spend` | Whole number | 1,000 | 3134904 |
+Campaign budgets and spending.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `CampaignID` | Text | Code of the campaign |
+| `CampaignName` | Text | Name of the campaign |
+| `Budget` | Whole number | Planned campaign amount (₹) |
+| `Spend` | Whole number | Amount actually spent (₹) |
 
 ## Relationships
 
@@ -1039,3 +1063,5 @@ GitHub: [vishakhamaisuriya17-hub](https://github.com/vishakhamaisuriya17-hub)
 ## Repository Link
 
 🔗 [https://github.com/vishakhamaisuriya17-hub/ASIAN-PAINTS-SALES-PERFORMANCE-DASHBOARD](https://github.com/vishakhamaisuriya17-hub/ASIAN-PAINTS-SALES-PERFORMANCE-DASHBOARD)
+
+
