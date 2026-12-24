@@ -1,13 +1,14 @@
+<div align="center">
+
 # 🎨 Asian Paints Sales Performance Dashboard
 
-![Power BI](https://img.shields.io/badge/Power%20BI-Desktop-F2C811?logo=powerbi&logoColor=black&style=for-the-badge)
-![DAX](https://img.shields.io/badge/DAX-40%20Measures-0078D4?style=for-the-badge)
-![Power Query](https://img.shields.io/badge/Power%20Query-ETL-217346?style=for-the-badge)
-![CSV](https://img.shields.io/badge/Data-CSV%2011%20files-orange?style=for-the-badge)
-![Pages](https://img.shields.io/badge/Report%20Pages-5-8A2BE2?style=for-the-badge)
-![Period](https://img.shields.io/badge/Data%20Period-2022--2025-1F6FEB?style=for-the-badge)
-![Portfolio](https://img.shields.io/badge/Project-Portfolio-E91E63?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Completed-2EA44F?style=for-the-badge)
+![Power BI](https://img.shields.io/badge/Power%20BI-Desktop-F2C811?logo=powerbi&logoColor=black&style=for-the-badge) ![DAX](https://img.shields.io/badge/DAX-40%20Measures-0078D4?style=for-the-badge) ![Power Query](https://img.shields.io/badge/Power%20Query-ETL-217346?style=for-the-badge) ![CSV](https://img.shields.io/badge/Data-CSV%2011%20files-orange?style=for-the-badge) ![Pages](https://img.shields.io/badge/Report%20Pages-5-8A2BE2?style=for-the-badge) ![Period](https://img.shields.io/badge/Data%20Period-2022--2025-1F6FEB?style=for-the-badge) ![Portfolio](https://img.shields.io/badge/Project-Portfolio-E91E63?style=for-the-badge) ![Status](https://img.shields.io/badge/Status-Completed-2EA44F?style=for-the-badge)
+
+### 📥 [Download the Power BI File](https://drive.google.com/file/d/1b43T61nORAhuhZNVYBvlVcA7AVclTm_5/view?usp=sharing)
+
+</div>
+
+---
 
 An interactive **Power BI** report that analyses sales, profit, targets, products, dealers and inventory across India.
 
@@ -15,25 +16,25 @@ An interactive **Power BI** report that analyses sales, profit, targets, product
 
 > Academic / portfolio project built on sample data. It is not official Asian Paints data and is not affiliated with the company.
 
-📥 **[Download the Power BI file (Google Drive)](https://drive.google.com/file/d/1b43T61nORAhuhZNVYBvlVcA7AVclTm_5/view?usp=sharing)**
+---
 
-## Contents
+## 📚 Contents
 
-- [Objective](#objective)
-- [Headline KPIs](#headline-kpis)
-- [Key Results](#key-results)
-- [Dashboard Pages](#dashboard-pages)
+- [🎯 Objective](#-objective)
+- [📌 Headline KPIs](#-headline-kpis)
+- [📈 Key Results](#-key-results)
+- [📊 Dashboard Pages](#-dashboard-pages)
   - [1. Executive Overview](#1-executive-overview)
   - [2. Regional Performance](#2-regional-performance)
   - [3. Product Analytics](#3-product-analytics)
   - [4. Dealer Performance](#4-dealer-performance)
   - [5. Trends & Forecasting](#5-trends--forecasting)
-- [Data Preparation (Power Query)](#data-preparation-power-query)
-- [Data Model](#data-model)
-- [Data Dictionary](#data-dictionary)
-- [Relationships](#relationships)
-- [Calculated Tables and Columns](#calculated-tables-and-columns)
-- [DAX Measures](#dax-measures)
+- [🧹 Data Preparation (Power Query)](#-data-preparation-power-query)
+- [🧩 Data Model](#-data-model)
+- [📖 Data Dictionary](#-data-dictionary)
+- [🔗 Relationships](#-relationships)
+- [🧮 Calculated Tables and Columns](#-calculated-tables-and-columns)
+- [📐 DAX Measures](#-dax-measures)
   - [Core Sales & Profit](#core-sales--profit)
   - [Targets & Achievement](#targets--achievement)
   - [Year to Date (financial year ending 31 March)](#year-to-date-financial-year-ending-31-march)
@@ -42,12 +43,14 @@ An interactive **Power BI** report that analyses sales, profit, targets, product
   - [Dealer Analysis](#dealer-analysis)
   - [Product & Inventory](#product--inventory)
   - [Dynamic Scorecard](#dynamic-scorecard)
-- [How to Run](#how-to-run)
-- [Data Notes and Limitations](#data-notes-and-limitations)
-- [Author](#author)
-- [Repository Link](#repository-link)
+- [🚀 How to Run](#-how-to-run)
+- [📝 Data Notes and Limitations](#-data-notes-and-limitations)
+- [👤 Author](#-author)
+- [🌐 Repository Link](#-repository-link)
 
-## Objective
+---
+
+## 🎯 Objective
 
 To give one place to answer these questions:
 
@@ -56,7 +59,9 @@ To give one place to answer these questions:
 - How are dealers performing, and what do their visits look like?
 - How do results change month to month and year to year?
 
-## Headline KPIs
+---
+
+## 📌 Headline KPIs
 
 All dates, no filters applied.
 
@@ -64,7 +69,9 @@ All dates, no filters applied.
 |---:|---:|---:|---:|---:|---:|---:|
 | ₹701.66 Cr | ₹228.03 Cr | 32.50% | 3,00,000 | 5,000 | 500 | 9.29% |
 
-## Key Results
+---
+
+## 📈 Key Results
 
 Calculated from the CSV data, all years unless stated.
 
@@ -101,7 +108,9 @@ Calculated from the CSV data, all years unless stated.
 
 Revenue is almost flat from 2022 to 2025. Profit margin stays close to 32.5% across categories and regions.
 
-## Dashboard Pages
+---
+
+## 📊 Dashboard Pages
 
 The report has five pages, linked by navigation buttons.
 
@@ -171,14 +180,18 @@ Shows year-to-date results, growth and a short forecast.
 - Monthly YoY revenue and profit growth
 - Slicers: Region, Zone, Category, Dealer Type, Date Range
 
-## Data Preparation (Power Query)
+---
+
+## 🧹 Data Preparation (Power Query)
 
 1. Each of the 11 CSV files is loaded as its own table.
 2. The first row is promoted to column headers.
 3. Data types are set for the columns.
 4. `Revenuesort` is entered inside Power BI to sort the dealer revenue ranges.
 
-## Data Model
+---
+
+## 🧩 Data Model
 
 The model has four fact tables that share common dimension tables (a fact constellation, or galaxy schema).
 
@@ -215,7 +228,9 @@ erDiagram
 | `DimRegion` | Dimension | 150 | Region, zone, state and city | RegionID, Region, Zone, State, City |
 | `MarketingCampaigns` | Standalone | 1,000 | Campaign budget and spend (no relationship, not used in report visuals) | CampaignID, CampaignName, Budget, Spend |
 
-## Data Dictionary
+---
+
+## 📖 Data Dictionary
 
 What each table and column means, in simple words.
 
@@ -356,7 +371,9 @@ Campaign budgets and spending.
 | `Budget` | Whole number | Planned campaign amount (₹) |
 | `Spend` | Whole number | Amount actually spent (₹) |
 
-## Relationships
+---
+
+## 🔗 Relationships
 
 | # | From | To | Cardinality | Filter direction | Active |
 |--:|---|---|---|---|---|
@@ -378,7 +395,9 @@ Campaign budgets and spending.
 
 Power BI's auto date/time feature also adds hidden date tables for `DimDate[Date]` and `DimDate[Month Start]`.
 
-## Calculated Tables and Columns
+---
+
+## 🧮 Calculated Tables and Columns
 
 | Table | How it is made | Purpose |
 |---|---|---|
@@ -441,7 +460,9 @@ DATE(
 )
 ```
 
-## DAX Measures
+---
+
+## 📐 DAX Measures
 
 The model has **40 measures** in 8 groups. Each one is shown with its table, purpose and formula.
 
@@ -1024,7 +1045,9 @@ RETURN
     IF(ISBLANK(Result), BLANK(), FORMAT(Result, F))
 ```
 
-## How to Run
+---
+
+## 🚀 How to Run
 
 1. Clone or download this repository:
 
@@ -1045,7 +1068,9 @@ Suggested repository layout:
 └── Sceenshots/ (5 dashboard screenshots)
 ```
 
-## Data Notes and Limitations
+---
+
+## 📝 Data Notes and Limitations
 
 - **Target achievement is low (9.29%)** because targets in `FactTargets` total about ₹7,550 Cr against ₹701.66 Cr of sales. The sample targets are not on the same scale as sales.
 - **YoY Growth % in the Executive Scorecard** compares the latest calendar year in the selection with the year before (0.22% for 2025 vs 2024). YTD measures use the April to March financial year, so their figures differ.
@@ -1054,14 +1079,14 @@ Suggested repository layout:
 
 ---
 
-## Author
+## 👤 Author
 
 **Vishakha Maisuriya**
 
 GitHub: [vishakhamaisuriya17-hub](https://github.com/vishakhamaisuriya17-hub)
 
-## Repository Link
+---
 
-🔗 [https://github.com/vishakhamaisuriya17-hub/ASIAN-PAINTS-SALES-PERFORMANCE-DASHBOARD](https://github.com/vishakhamaisuriya17-hub/ASIAN-PAINTS-SALES-PERFORMANCE-DASHBOARD.git)
+## 🌐 Repository Link
 
-
+🔗 [https://github.com/vishakhamaisuriya17-hub/ASIAN-PAINTS-SALES-PERFORMANCE-DASHBOARD](https://github.com/vishakhamaisuriya17-hub/ASIAN-PAINTS-SALES-PERFORMANCE-DASHBOARD)
