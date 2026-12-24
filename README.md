@@ -17,6 +17,8 @@ An interactive **Power BI** report that analyses sales, profit, targets, product
 
 📥 **[Download the Power BI file (Google Drive)](https://drive.google.com/file/d/1b43T61nORAhuhZNVYBvlVcA7AVclTm_5/view?usp=sharing)**
 
+🔗 **[GitHub Repository](https://github.com/vishakhamaisuriya17-hub/ASIAN-PAINTS-SALES-PERFORMANCE-DASHBOARD)**
+
 ## Contents
 
 - [Objective](#objective)
@@ -240,12 +242,20 @@ DATE(
 
 ## DAX Measures
 
-The model has **40 measures**. Open a group to see the code.
+The model has **40 measures** in 8 groups. Each group has a summary table followed by the code.
 
 ### Core Sales & Profit
 
+| # | Measure | Table | What it shows |
+|--:|---|---|---|
+| 1 | **Total Revenue (Cr)** | `FactSales` | Net sales in ₹ crore |
+| 2 | **Total Profit (Cr)** | `FactSales` | Profit in ₹ crore |
+| 3 | **Profit Margin %** | `FactSales` | Profit as a share of revenue |
+| 4 | **Total Orders** | `FactSales` | Count of unique invoices |
+| 5 | **Total Cost Amount** | `FactSales` | Total cost of goods sold, in rupees |
+
 <details>
-<summary>Show 5 measure(s)</summary>
+<summary><b>View DAX code</b></summary>
 
 **Total Revenue (Cr)** · `FactSales`
 
@@ -286,8 +296,16 @@ SUM(FactSales[CostAmount])
 
 ### Targets & Achievement
 
+| # | Measure | Table | What it shows |
+|--:|---|---|---|
+| 6 | **Total Revenue Target (Cr)** | `FactTargets` | Revenue target in ₹ crore |
+| 7 | **Total Profit Target (Cr)** | `FactTargets` | Profit target in ₹ crore |
+| 8 | **Target Achievement %** | `FactTargets` | Revenue as a share of revenue target |
+| 9 | **Profit Achievement %** | `FactTargets` | Profit as a share of profit target |
+| 10 | **YoY Growth %** | `FactTargets` | Latest calendar year revenue vs the year before |
+
 <details>
-<summary>Show 5 measure(s)</summary>
+<summary><b>View DAX code</b></summary>
 
 **Total Revenue Target (Cr)** · `FactTargets`
 
@@ -342,8 +360,20 @@ RETURN
 
 ### Year to Date (financial year ending 31 March)
 
+| # | Measure | Table | What it shows |
+|--:|---|---|---|
+| 11 | **YTD Revenue (Cr)** | `FactSales` | Revenue from 1 April to the latest date in context |
+| 12 | **YTD Profit (Cr)** | `FactSales` | Profit for the financial year to date |
+| 13 | **YTD Profit Margin %** | `FactSales` | YTD profit as a share of YTD revenue |
+| 14 | **YTD Orders** | `FactSales` | Orders for the financial year to date |
+| 15 | **YTD Revenue Cumulative (Cr)** | `FactSales` | YTD revenue used in the area chart |
+| 16 | **YTD Revenue Target (Cr)** | `FactTargets` | Revenue target for the financial year to date |
+| 17 | **YTD Profit Target (Cr)** | `FactSales` | Profit target for the financial year to date |
+| 18 | **YTD Target Achievement %** | `FactTargets` | YTD revenue as a share of YTD target |
+| 19 | **YTD Revenue per Dealer (Lakh)** | `DimDealer` | YTD revenue divided by dealer count |
+
 <details>
-<summary>Show 9 measure(s)</summary>
+<summary><b>View DAX code</b></summary>
 
 **YTD Revenue (Cr)** · `FactSales`
 
@@ -442,8 +472,15 @@ DIVIDE(
 
 ### Growth (vs same period last year)
 
+| # | Measure | Table | What it shows |
+|--:|---|---|---|
+| 20 | **Monthly YoY Revenue Growth %** | `FactSales` | Revenue vs the same period last year |
+| 21 | **Monthly YoY Profit Growth %** | `FactSales` | Profit vs the same period last year |
+| 22 | **YTD YoY Revenue Growth %** | `FactSales` | YTD revenue vs last year's YTD |
+| 23 | **YTD YoY Profit Growth %** | `FactSales` | YTD profit vs last year's YTD |
+
 <details>
-<summary>Show 4 measure(s)</summary>
+<summary><b>View DAX code</b></summary>
 
 **Monthly YoY Revenue Growth %** · `FactSales`
 
@@ -507,8 +544,15 @@ RETURN
 
 ### Regional Ranking & Contribution
 
+| # | Measure | Table | What it shows |
+|--:|---|---|---|
+| 24 | **Revenue Rank** | `FactSales` | Ranks selected regions by revenue |
+| 25 | **Revenue Contribution %** | `FactSales` | Region share of selected revenue |
+| 26 | **State Revenue Rank** | `DimRegion` | Ranks selected states by revenue |
+| 27 | **State Revenue Contribution %** | `DimRegion` | State share of the selected states' revenue |
+
 <details>
-<summary>Show 4 measure(s)</summary>
+<summary><b>View DAX code</b></summary>
 
 **Revenue Rank** · `FactSales`
 
@@ -568,8 +612,17 @@ DIVIDE(
 
 ### Dealer Analysis
 
+| # | Measure | Table | What it shows |
+|--:|---|---|---|
+| 28 | **Total Dealers** | `DimDealer` | Count of unique dealers |
+| 29 | **Dealer Revenue (Lakh)** | `DimDealer` | Revenue per dealer in ₹ lakh, used for revenue ranges |
+| 30 | **Avg Revenue per Dealer (Lakh)** | `DimDealer` | Average revenue per dealer in ₹ lakh |
+| 31 | **Dealer Revenue Rank** | `DimDealer` | Ranks selected dealers by revenue |
+| 32 | **Total Dealer Visits** | `FactDealerVisits` | Count of unique visits |
+| 33 | **Total Visit Revenue (Cr)** | `FactDealerVisits` | Revenue recorded on dealer visits, in ₹ crore |
+
 <details>
-<summary>Show 6 measure(s)</summary>
+<summary><b>View DAX code</b></summary>
 
 **Total Dealers** · `DimDealer`
 
@@ -632,8 +685,17 @@ DIVIDE(
 
 ### Product & Inventory
 
+| # | Measure | Table | What it shows |
+|--:|---|---|---|
+| 34 | **Total Products** | `DimProduct` | Count of unique products |
+| 35 | **Product Revenue Rank** | `DimProduct` | Overall product rank by revenue |
+| 36 | **Revenue Contribution product %** | `DimProduct` | Category share of revenue |
+| 37 | **Average Inventory** | `FactInventory` | (Opening stock + closing stock) ÷ 2, summed over rows |
+| 38 | **Avg Inventory Turnover** | `FactInventory` | Cost amount divided by average inventory |
+| 39 | **Category Inventory Turnover Check** | `FactInventory` | Same logic, used in the category chart |
+
 <details>
-<summary>Show 6 measure(s)</summary>
+<summary><b>View DAX code</b></summary>
 
 **Total Products** · `DimProduct`
 
@@ -706,8 +768,12 @@ DIVIDE(
 
 ### Dynamic Scorecard
 
+| # | Measure | Table | What it shows |
+|--:|---|---|---|
+| 40 | **Matrix Scorecard Value** | `Scorecard Column` | Returns Actual, Target, Ach % or vs PY for each scorecard metric |
+
 <details>
-<summary>Show 1 measure(s)</summary>
+<summary><b>View DAX code</b></summary>
 
 **Matrix Scorecard Value** · `Scorecard Column`
 
@@ -783,7 +849,12 @@ RETURN
 
 ## How to Run
 
-1. Clone or download this repository.
+1. Clone or download this repository:
+
+   ```bash
+   git clone https://github.com/vishakhamaisuriya17-hub/ASIAN-PAINTS-SALES-PERFORMANCE-DASHBOARD.git
+   ```
+
 2. Download the `.pbix` file from [Google Drive](https://drive.google.com/file/d/1b43T61nORAhuhZNVYBvlVcA7AVclTm_5/view?usp=sharing).
 3. Open `Asianpaints_Project.pbix` in **Power BI Desktop**.
 4. To refresh the data, unzip `All csv files/FactSales.zip` to get `FactSales.csv`. Then go to **Transform data → Data source settings** and point each CSV to your local folder.
