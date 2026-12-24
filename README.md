@@ -17,19 +17,35 @@ An interactive **Power BI** report that analyses sales, profit, targets, product
 
 📥 **[Download the Power BI file (Google Drive)](https://drive.google.com/file/d/1b43T61nORAhuhZNVYBvlVcA7AVclTm_5/view?usp=sharing)**
 
-🔗 **[GitHub Repository](https://github.com/vishakhamaisuriya17-hub/ASIAN-PAINTS-SALES-PERFORMANCE-DASHBOARD)**
-
 ## Contents
 
 - [Objective](#objective)
 - [Headline KPIs](#headline-kpis)
+- [Key Results](#key-results)
 - [Dashboard Pages](#dashboard-pages)
+  - [1. Executive Overview](#1-executive-overview)
+  - [2. Regional Performance](#2-regional-performance)
+  - [3. Product Analytics](#3-product-analytics)
+  - [4. Dealer Performance](#4-dealer-performance)
+  - [5. Trends & Forecasting](#5-trends--forecasting)
+- [Data Preparation (Power Query)](#data-preparation-power-query)
 - [Data Model](#data-model)
+- [Data Dictionary](#data-dictionary)
 - [Relationships](#relationships)
 - [Calculated Tables and Columns](#calculated-tables-and-columns)
 - [DAX Measures](#dax-measures)
+  - [Core Sales & Profit](#core-sales--profit)
+  - [Targets & Achievement](#targets--achievement)
+  - [Year to Date (financial year ending 31 March)](#year-to-date-financial-year-ending-31-march)
+  - [Growth (vs same period last year)](#growth-vs-same-period-last-year)
+  - [Regional Ranking & Contribution](#regional-ranking--contribution)
+  - [Dealer Analysis](#dealer-analysis)
+  - [Product & Inventory](#product--inventory)
+  - [Dynamic Scorecard](#dynamic-scorecard)
 - [How to Run](#how-to-run)
 - [Data Notes and Limitations](#data-notes-and-limitations)
+- [Author](#author)
+- [Repository Link](#repository-link)
 
 ## Objective
 
@@ -47,6 +63,43 @@ All dates, no filters applied.
 | Total Revenue | Total Profit | Profit Margin | Orders | Dealers | Products | Target Achievement |
 |---:|---:|---:|---:|---:|---:|---:|
 | ₹701.66 Cr | ₹228.03 Cr | 32.50% | 3,00,000 | 5,000 | 500 | 9.29% |
+
+## Key Results
+
+Calculated from the CSV data, all years unless stated.
+
+### By Year
+
+| Year | Revenue (₹ Cr) | Profit (₹ Cr) | Margin | Share of revenue |
+|---|---:|---:|---:|---:|
+| 2022 | 174.42 | 56.64 | 32.47% | 24.9% |
+| 2023 | 175.27 | 56.99 | 32.52% | 25.0% |
+| 2024 | 175.80 | 57.17 | 32.52% | 25.1% |
+| 2025 | 176.17 | 57.23 | 32.48% | 25.1% |
+
+### By Category
+
+| Category | Revenue (₹ Cr) | Profit (₹ Cr) | Margin | Share of revenue |
+|---|---:|---:|---:|---:|
+| Putty | 115.45 | 37.51 | 32.49% | 16.5% |
+| Interior Emulsion | 113.83 | 37.03 | 32.53% | 16.2% |
+| Wood Finish | 102.16 | 33.18 | 32.48% | 14.6% |
+| Industrial Coating | 102.04 | 33.18 | 32.51% | 14.5% |
+| Primer | 98.96 | 32.11 | 32.45% | 14.1% |
+| Exterior Emulsion | 89.11 | 28.99 | 32.54% | 12.7% |
+| Waterproofing | 80.12 | 26.02 | 32.48% | 11.4% |
+
+### By Region
+
+| Region | Revenue (₹ Cr) | Profit (₹ Cr) | Margin | Share of revenue |
+|---|---:|---:|---:|---:|
+| West | 171.98 | 55.88 | 32.50% | 24.5% |
+| Central | 135.86 | 44.18 | 32.52% | 19.4% |
+| East | 135.81 | 44.16 | 32.51% | 19.4% |
+| North | 131.92 | 42.89 | 32.51% | 18.8% |
+| South | 126.09 | 40.92 | 32.45% | 18.0% |
+
+Revenue is almost flat from 2022 to 2025. Profit margin stays close to 32.5% across categories and regions.
 
 ## Dashboard Pages
 
@@ -118,6 +171,13 @@ Shows year-to-date results, growth and a short forecast.
 - Monthly YoY revenue and profit growth
 - Slicers: Region, Zone, Category, Dealer Type, Date Range
 
+## Data Preparation (Power Query)
+
+1. Each of the 11 CSV files is loaded as its own table.
+2. The first row is promoted to column headers.
+3. Data types are set for the columns.
+4. `Revenuesort` is entered inside Power BI to sort the dealer revenue ranges.
+
 ## Data Model
 
 The model has four fact tables that share common dimension tables (a fact constellation, or galaxy schema).
@@ -154,6 +214,123 @@ erDiagram
 | `DimCustomer` | Dimension | 100,000 | Customer name and type | CustomerID, CustomerName, CustomerType |
 | `DimRegion` | Dimension | 150 | Region, zone, state and city | RegionID, Region, Zone, State, City |
 | `MarketingCampaigns` | Standalone | 1,000 | Campaign budget and spend (no relationship, not used in report visuals) | CampaignID, CampaignName, Budget, Spend |
+
+## Data Dictionary
+
+### FactSales
+
+| Column | Type | Unique values | Example |
+|---|---|---:|---|
+| `InvoiceID` | Text | 300,000 | INV0000001 |
+| `DateKey` | Whole number | 1,461 | 20250409 |
+| `ProductID` | Text | 500 | P0094 |
+| `DealerID` | Text | 5,000 | D00091 |
+| `CustomerID` | Text | 95,085 | C063749 |
+| `RegionID` | Whole number | 150 | 39 |
+| `Quantity` | Whole number | 49 | 30 |
+| `SalesAmount` | Whole number | 49,373 | 40556 |
+| `DiscountAmount` | Decimal | 300,000 | 5116.160914843019 |
+| `NetSales` | Decimal | 300,000 | 35439.83908515698 |
+| `CostAmount` | Decimal | 300,000 | 24609.72711810209 |
+| `ProfitAmount` | Decimal | 300,000 | 10830.111967054889 |
+
+### FactTargets
+
+| Column | Type | Unique values | Example |
+|---|---|---:|---|
+| `DateKey` | Whole number | 1,461 | 20240325 |
+| `RegionID` | Whole number | 150 | 133 |
+| `ProductID` | Text | 500 | P0359 |
+| `RevenueTarget` | Whole number | 29,901 | 58765 |
+| `ProfitTarget` | Whole number | 29,539 | 853685 |
+
+### FactInventory
+
+| Column | Type | Unique values | Example |
+|---|---|---:|---|
+| `InventoryID` | Text | 100,000 | I000001 |
+| `DateKey` | Whole number | 1,461 | 20230614 |
+| `ProductID` | Text | 500 | P0421 |
+| `RegionID` | Whole number | 150 | 3 |
+| `OpeningStock` | Whole number | 4,900 | 4598 |
+| `ClosingStock` | Whole number | 3,950 | 1670 |
+
+### FactDealerVisits
+
+| Column | Type | Unique values | Example |
+|---|---|---:|---|
+| `VisitID` | Text | 100,000 | V0000001 |
+| `DateKey` | Whole number | 1,461 | 20220122 |
+| `DealerID` | Text | 5,000 | D02020 |
+| `SalesRepID` | Whole number | 8,999 | 9858 |
+| `VisitType` | Text | 4 | Training |
+| `RevenueGenerated` | Whole number | 78,643 | 52378 |
+
+### DimDate
+
+| Column | Type | Unique values | Example |
+|---|---|---:|---|
+| `DateKey` | Whole number | 1,461 | 20220101 |
+| `Date` | Date | 1,461 | 2022-01-01 |
+| `Year` | Whole number | 4 | 2022 |
+| `Quarter` | Whole number | 4 | 1 |
+| `Month` | Whole number | 12 | 1 |
+| `MonthName` | Text | 12 | January |
+
+### DimProduct
+
+| Column | Type | Unique values | Example |
+|---|---|---:|---|
+| `ProductID` | Text | 500 | P0001 |
+| `ProductName` | Text | 500 | Asian Paint Product 1 |
+| `Category` | Text | 7 | Industrial Coating |
+| `SubCategory` | Text | 3 | Economy |
+
+### ProductCostMaster
+
+| Column | Type | Unique values | Example |
+|---|---|---:|---|
+| `ProductID` | Text | 500 | P0001 |
+| `ManufacturingCost` | Whole number | 480 | 4895 |
+| `PackagingCost` | Whole number | 313 | 42 |
+| `TransportationCost` | Whole number | 396 | 284 |
+
+### DimDealer
+
+| Column | Type | Unique values | Example |
+|---|---|---:|---|
+| `DealerID` | Text | 5,000 | D00001 |
+| `DealerName` | Text | 4,647 | Koshy-Radhakrishnan |
+| `DealerType` | Text | 5 | Retail |
+| `City` | Text | 316 | Naihati |
+| `State` | Text | 28 | Punjab |
+
+### DimCustomer
+
+| Column | Type | Unique values | Example |
+|---|---|---:|---|
+| `CustomerID` | Text | 100,000 | C000001 |
+| `CustomerName` | Text | 84,069 | Madhavi Saran |
+| `CustomerType` | Text | 5 | Individual |
+
+### DimRegion
+
+| Column | Type | Unique values | Example |
+|---|---|---:|---|
+| `RegionID` | Whole number | 150 | 1 |
+| `Region` | Text | 5 | West |
+| `Zone` | Text | 3 | A |
+| `State` | Text | 28 | Tamil Nadu |
+| `City` | Text | 119 | South Dumdum |
+
+### MarketingCampaigns
+
+| Column | Type | Unique values | Example |
+|---|---|---:|---|
+| `CampaignID` | Text | 1,000 | M0001 |
+| `CampaignName` | Text | 1,000 | Campaign 1 |
+| `Budget` | Whole number | 1,000 | 921204 |
+| `Spend` | Whole number | 1,000 | 3134904 |
 
 ## Relationships
 
@@ -242,93 +419,87 @@ DATE(
 
 ## DAX Measures
 
-The model has **40 measures** in 8 groups. Each group has a summary table followed by the code.
+The model has **40 measures** in 8 groups. Each one is shown with its table, purpose and formula.
 
 ### Core Sales & Profit
 
-| # | Measure | Table | What it shows |
-|--:|---|---|---|
-| 1 | **Total Revenue (Cr)** | `FactSales` | Net sales in ₹ crore |
-| 2 | **Total Profit (Cr)** | `FactSales` | Profit in ₹ crore |
-| 3 | **Profit Margin %** | `FactSales` | Profit as a share of revenue |
-| 4 | **Total Orders** | `FactSales` | Count of unique invoices |
-| 5 | **Total Cost Amount** | `FactSales` | Total cost of goods sold, in rupees |
+#### 1. Total Revenue (Cr)
 
-<details>
-<summary><b>View DAX code</b></summary>
-
-**Total Revenue (Cr)** · `FactSales`
+**Table:** `FactSales` · **Purpose:** Net sales in ₹ crore
 
 ```dax
 Total Revenue (Cr) =
 DIVIDE(SUM(FactSales[NetSales]), 10000000)
 ```
 
-**Total Profit (Cr)** · `FactSales`
+#### 2. Total Profit (Cr)
+
+**Table:** `FactSales` · **Purpose:** Profit in ₹ crore
 
 ```dax
 Total Profit (Cr) =
 DIVIDE(SUM(FactSales[ProfitAmount]), 10000000)
 ```
 
-**Profit Margin %** · `FactSales`
+#### 3. Profit Margin %
+
+**Table:** `FactSales` · **Purpose:** Profit as a share of revenue
 
 ```dax
 Profit Margin % =
 DIVIDE([Total Profit (Cr)], [Total Revenue (Cr)], 0)
 ```
 
-**Total Orders** · `FactSales`
+#### 4. Total Orders
+
+**Table:** `FactSales` · **Purpose:** Count of unique invoices
 
 ```dax
 Total Orders =
 DISTINCTCOUNT(FactSales[InvoiceID])
 ```
 
-**Total Cost Amount** · `FactSales`
+#### 5. Total Cost Amount
+
+**Table:** `FactSales` · **Purpose:** Total cost of goods sold, in rupees
 
 ```dax
 Total Cost Amount =
 SUM(FactSales[CostAmount])
 ```
 
-</details>
-
 ### Targets & Achievement
 
-| # | Measure | Table | What it shows |
-|--:|---|---|---|
-| 6 | **Total Revenue Target (Cr)** | `FactTargets` | Revenue target in ₹ crore |
-| 7 | **Total Profit Target (Cr)** | `FactTargets` | Profit target in ₹ crore |
-| 8 | **Target Achievement %** | `FactTargets` | Revenue as a share of revenue target |
-| 9 | **Profit Achievement %** | `FactTargets` | Profit as a share of profit target |
-| 10 | **YoY Growth %** | `FactTargets` | Latest calendar year revenue vs the year before |
+#### 6. Total Revenue Target (Cr)
 
-<details>
-<summary><b>View DAX code</b></summary>
-
-**Total Revenue Target (Cr)** · `FactTargets`
+**Table:** `FactTargets` · **Purpose:** Revenue target in ₹ crore
 
 ```dax
 Total Revenue Target (Cr) =
 DIVIDE(SUM(FactTargets[RevenueTarget]), 10000000)
 ```
 
-**Total Profit Target (Cr)** · `FactTargets`
+#### 7. Total Profit Target (Cr)
+
+**Table:** `FactTargets` · **Purpose:** Profit target in ₹ crore
 
 ```dax
 Total Profit Target (Cr) =
 DIVIDE(SUM(FactTargets[ProfitTarget]), 10000000)
 ```
 
-**Target Achievement %** · `FactTargets`
+#### 8. Target Achievement %
+
+**Table:** `FactTargets` · **Purpose:** Revenue as a share of revenue target
 
 ```dax
 Target Achievement % =
 DIVIDE([Total Revenue (Cr)], [Total Revenue Target (Cr)], 0)
 ```
 
-**Profit Achievement %** · `FactTargets`
+#### 9. Profit Achievement %
+
+**Table:** `FactTargets` · **Purpose:** Profit as a share of profit target
 
 ```dax
 Profit Achievement % =
@@ -339,7 +510,9 @@ DIVIDE(
 )
 ```
 
-**YoY Growth %** · `FactTargets`
+#### 10. YoY Growth %
+
+**Table:** `FactTargets` · **Purpose:** Latest calendar year revenue vs the year before
 
 ```dax
 YoY Growth % =
@@ -356,26 +529,11 @@ RETURN
     DIVIDE(CurrentSales - PreviousSales, PreviousSales)
 ```
 
-</details>
-
 ### Year to Date (financial year ending 31 March)
 
-| # | Measure | Table | What it shows |
-|--:|---|---|---|
-| 11 | **YTD Revenue (Cr)** | `FactSales` | Revenue from 1 April to the latest date in context |
-| 12 | **YTD Profit (Cr)** | `FactSales` | Profit for the financial year to date |
-| 13 | **YTD Profit Margin %** | `FactSales` | YTD profit as a share of YTD revenue |
-| 14 | **YTD Orders** | `FactSales` | Orders for the financial year to date |
-| 15 | **YTD Revenue Cumulative (Cr)** | `FactSales` | YTD revenue used in the area chart |
-| 16 | **YTD Revenue Target (Cr)** | `FactTargets` | Revenue target for the financial year to date |
-| 17 | **YTD Profit Target (Cr)** | `FactSales` | Profit target for the financial year to date |
-| 18 | **YTD Target Achievement %** | `FactTargets` | YTD revenue as a share of YTD target |
-| 19 | **YTD Revenue per Dealer (Lakh)** | `DimDealer` | YTD revenue divided by dealer count |
+#### 11. YTD Revenue (Cr)
 
-<details>
-<summary><b>View DAX code</b></summary>
-
-**YTD Revenue (Cr)** · `FactSales`
+**Table:** `FactSales` · **Purpose:** Revenue from 1 April to the latest date in context
 
 ```dax
 YTD Revenue (Cr) =
@@ -385,7 +543,9 @@ CALCULATE(
 )
 ```
 
-**YTD Profit (Cr)** · `FactSales`
+#### 12. YTD Profit (Cr)
+
+**Table:** `FactSales` · **Purpose:** Profit for the financial year to date
 
 ```dax
 YTD Profit (Cr) =
@@ -395,7 +555,9 @@ CALCULATE(
 )
 ```
 
-**YTD Profit Margin %** · `FactSales`
+#### 13. YTD Profit Margin %
+
+**Table:** `FactSales` · **Purpose:** YTD profit as a share of YTD revenue
 
 ```dax
 YTD Profit Margin % =
@@ -406,7 +568,9 @@ DIVIDE(
 )
 ```
 
-**YTD Orders** · `FactSales`
+#### 14. YTD Orders
+
+**Table:** `FactSales` · **Purpose:** Orders for the financial year to date
 
 ```dax
 YTD Orders =
@@ -416,7 +580,9 @@ CALCULATE(
 )
 ```
 
-**YTD Revenue Cumulative (Cr)** · `FactSales`
+#### 15. YTD Revenue Cumulative (Cr)
+
+**Table:** `FactSales` · **Purpose:** YTD revenue used in the area chart
 
 ```dax
 YTD Revenue Cumulative (Cr) =
@@ -426,7 +592,9 @@ CALCULATE(
 )
 ```
 
-**YTD Revenue Target (Cr)** · `FactTargets`
+#### 16. YTD Revenue Target (Cr)
+
+**Table:** `FactTargets` · **Purpose:** Revenue target for the financial year to date
 
 ```dax
 YTD Revenue Target (Cr) =
@@ -436,7 +604,9 @@ CALCULATE(
 )
 ```
 
-**YTD Profit Target (Cr)** · `FactSales`
+#### 17. YTD Profit Target (Cr)
+
+**Table:** `FactSales` · **Purpose:** Profit target for the financial year to date
 
 ```dax
 YTD Profit Target (Cr) =
@@ -446,7 +616,9 @@ CALCULATE(
 )
 ```
 
-**YTD Target Achievement %** · `FactTargets`
+#### 18. YTD Target Achievement %
+
+**Table:** `FactTargets` · **Purpose:** YTD revenue as a share of YTD target
 
 ```dax
 YTD Target Achievement % =
@@ -457,7 +629,9 @@ DIVIDE(
 )
 ```
 
-**YTD Revenue per Dealer (Lakh)** · `DimDealer`
+#### 19. YTD Revenue per Dealer (Lakh)
+
+**Table:** `DimDealer` · **Purpose:** YTD revenue divided by dealer count
 
 ```dax
 YTD Revenue per Dealer (Lakh) =
@@ -468,21 +642,11 @@ DIVIDE(
 )
 ```
 
-</details>
-
 ### Growth (vs same period last year)
 
-| # | Measure | Table | What it shows |
-|--:|---|---|---|
-| 20 | **Monthly YoY Revenue Growth %** | `FactSales` | Revenue vs the same period last year |
-| 21 | **Monthly YoY Profit Growth %** | `FactSales` | Profit vs the same period last year |
-| 22 | **YTD YoY Revenue Growth %** | `FactSales` | YTD revenue vs last year's YTD |
-| 23 | **YTD YoY Profit Growth %** | `FactSales` | YTD profit vs last year's YTD |
+#### 20. Monthly YoY Revenue Growth %
 
-<details>
-<summary><b>View DAX code</b></summary>
-
-**Monthly YoY Revenue Growth %** · `FactSales`
+**Table:** `FactSales` · **Purpose:** Revenue vs the same period last year
 
 ```dax
 Monthly YoY Revenue Growth % =
@@ -497,7 +661,9 @@ RETURN
     DIVIDE(CurrentRevenue - PreviousRevenue, PreviousRevenue)
 ```
 
-**Monthly YoY Profit Growth %** · `FactSales`
+#### 21. Monthly YoY Profit Growth %
+
+**Table:** `FactSales` · **Purpose:** Profit vs the same period last year
 
 ```dax
 Monthly YoY Profit Growth % =
@@ -512,7 +678,9 @@ RETURN
     DIVIDE(CurrentProfit - PreviousProfit, PreviousProfit)
 ```
 
-**YTD YoY Revenue Growth %** · `FactSales`
+#### 22. YTD YoY Revenue Growth %
+
+**Table:** `FactSales` · **Purpose:** YTD revenue vs last year's YTD
 
 ```dax
 YTD YoY Revenue Growth % =
@@ -526,7 +694,9 @@ RETURN
     DIVIDE(CurrentSales - PreviousSales, PreviousSales, 0)
 ```
 
-**YTD YoY Profit Growth %** · `FactSales`
+#### 23. YTD YoY Profit Growth %
+
+**Table:** `FactSales` · **Purpose:** YTD profit vs last year's YTD
 
 ```dax
 YTD YoY Profit Growth % =
@@ -540,21 +710,11 @@ RETURN
     DIVIDE(CurrentProfit - PreviousProfit, PreviousProfit, 0)
 ```
 
-</details>
-
 ### Regional Ranking & Contribution
 
-| # | Measure | Table | What it shows |
-|--:|---|---|---|
-| 24 | **Revenue Rank** | `FactSales` | Ranks selected regions by revenue |
-| 25 | **Revenue Contribution %** | `FactSales` | Region share of selected revenue |
-| 26 | **State Revenue Rank** | `DimRegion` | Ranks selected states by revenue |
-| 27 | **State Revenue Contribution %** | `DimRegion` | State share of the selected states' revenue |
+#### 24. Revenue Rank
 
-<details>
-<summary><b>View DAX code</b></summary>
-
-**Revenue Rank** · `FactSales`
+**Table:** `FactSales` · **Purpose:** Ranks selected regions by revenue
 
 ```dax
 Revenue Rank =
@@ -567,7 +727,9 @@ RANKX(
 )
 ```
 
-**Revenue Contribution %** · `FactSales`
+#### 25. Revenue Contribution %
+
+**Table:** `FactSales` · **Purpose:** Region share of selected revenue
 
 ```dax
 Revenue Contribution % =
@@ -581,7 +743,9 @@ DIVIDE(
 )
 ```
 
-**State Revenue Rank** · `DimRegion`
+#### 26. State Revenue Rank
+
+**Table:** `DimRegion` · **Purpose:** Ranks selected states by revenue
 
 ```dax
 State Revenue Rank =
@@ -594,7 +758,9 @@ RANKX(
 )
 ```
 
-**State Revenue Contribution %** · `DimRegion`
+#### 27. State Revenue Contribution %
+
+**Table:** `DimRegion` · **Purpose:** State share of the selected states' revenue
 
 ```dax
 State Revenue Contribution % =
@@ -608,30 +774,20 @@ DIVIDE(
 )
 ```
 
-</details>
-
 ### Dealer Analysis
 
-| # | Measure | Table | What it shows |
-|--:|---|---|---|
-| 28 | **Total Dealers** | `DimDealer` | Count of unique dealers |
-| 29 | **Dealer Revenue (Lakh)** | `DimDealer` | Revenue per dealer in ₹ lakh, used for revenue ranges |
-| 30 | **Avg Revenue per Dealer (Lakh)** | `DimDealer` | Average revenue per dealer in ₹ lakh |
-| 31 | **Dealer Revenue Rank** | `DimDealer` | Ranks selected dealers by revenue |
-| 32 | **Total Dealer Visits** | `FactDealerVisits` | Count of unique visits |
-| 33 | **Total Visit Revenue (Cr)** | `FactDealerVisits` | Revenue recorded on dealer visits, in ₹ crore |
+#### 28. Total Dealers
 
-<details>
-<summary><b>View DAX code</b></summary>
-
-**Total Dealers** · `DimDealer`
+**Table:** `DimDealer` · **Purpose:** Count of unique dealers
 
 ```dax
 Total Dealers =
 DISTINCTCOUNT(DimDealer[DealerID])
 ```
 
-**Dealer Revenue (Lakh)** · `DimDealer`
+#### 29. Dealer Revenue (Lakh)
+
+**Table:** `DimDealer` · **Purpose:** Revenue per dealer in ₹ lakh, used for revenue ranges
 
 ```dax
 Dealer Revenue (Lakh) =
@@ -641,7 +797,9 @@ CALCULATE(
 )
 ```
 
-**Avg Revenue per Dealer (Lakh)** · `DimDealer`
+#### 30. Avg Revenue per Dealer (Lakh)
+
+**Table:** `DimDealer` · **Purpose:** Average revenue per dealer in ₹ lakh
 
 ```dax
 Avg Revenue per Dealer (Lakh) =
@@ -651,7 +809,9 @@ DIVIDE(
 )
 ```
 
-**Dealer Revenue Rank** · `DimDealer`
+#### 31. Dealer Revenue Rank
+
+**Table:** `DimDealer` · **Purpose:** Ranks selected dealers by revenue
 
 ```dax
 Dealer Revenue Rank =
@@ -664,14 +824,18 @@ RANKX(
 )
 ```
 
-**Total Dealer Visits** · `FactDealerVisits`
+#### 32. Total Dealer Visits
+
+**Table:** `FactDealerVisits` · **Purpose:** Count of unique visits
 
 ```dax
 Total Dealer Visits =
 DISTINCTCOUNT(FactDealerVisits[VisitID])
 ```
 
-**Total Visit Revenue (Cr)** · `FactDealerVisits`
+#### 33. Total Visit Revenue (Cr)
+
+**Table:** `FactDealerVisits` · **Purpose:** Revenue recorded on dealer visits, in ₹ crore
 
 ```dax
 Total Visit Revenue (Cr) =
@@ -681,30 +845,20 @@ DIVIDE(
 )
 ```
 
-</details>
-
 ### Product & Inventory
 
-| # | Measure | Table | What it shows |
-|--:|---|---|---|
-| 34 | **Total Products** | `DimProduct` | Count of unique products |
-| 35 | **Product Revenue Rank** | `DimProduct` | Overall product rank by revenue |
-| 36 | **Revenue Contribution product %** | `DimProduct` | Category share of revenue |
-| 37 | **Average Inventory** | `FactInventory` | (Opening stock + closing stock) ÷ 2, summed over rows |
-| 38 | **Avg Inventory Turnover** | `FactInventory` | Cost amount divided by average inventory |
-| 39 | **Category Inventory Turnover Check** | `FactInventory` | Same logic, used in the category chart |
+#### 34. Total Products
 
-<details>
-<summary><b>View DAX code</b></summary>
-
-**Total Products** · `DimProduct`
+**Table:** `DimProduct` · **Purpose:** Count of unique products
 
 ```dax
 Total Products =
 DISTINCTCOUNT(DimProduct[ProductID])
 ```
 
-**Product Revenue Rank** · `DimProduct`
+#### 35. Product Revenue Rank
+
+**Table:** `DimProduct` · **Purpose:** Overall product rank by revenue
 
 ```dax
 Product Revenue Rank =
@@ -717,7 +871,9 @@ RANKX(
 )
 ```
 
-**Revenue Contribution product %** · `DimProduct`
+#### 36. Revenue Contribution product %
+
+**Table:** `DimProduct` · **Purpose:** Category share of revenue
 
 ```dax
 Revenue Contribution product % =
@@ -731,7 +887,9 @@ DIVIDE(
 )
 ```
 
-**Average Inventory** · `FactInventory`
+#### 37. Average Inventory
+
+**Table:** `FactInventory` · **Purpose:** (Opening stock + closing stock) ÷ 2, summed over rows
 
 ```dax
 Average Inventory =
@@ -742,7 +900,9 @@ DIVIDE(
 )
 ```
 
-**Avg Inventory Turnover** · `FactInventory`
+#### 38. Avg Inventory Turnover
+
+**Table:** `FactInventory` · **Purpose:** Cost amount divided by average inventory
 
 ```dax
 Avg Inventory Turnover =
@@ -753,7 +913,9 @@ DIVIDE(
 )
 ```
 
-**Category Inventory Turnover Check** · `FactInventory`
+#### 39. Category Inventory Turnover Check
+
+**Table:** `FactInventory` · **Purpose:** Same logic, used in the category chart
 
 ```dax
 Category Inventory Turnover Check =
@@ -764,18 +926,11 @@ DIVIDE(
 )
 ```
 
-</details>
-
 ### Dynamic Scorecard
 
-| # | Measure | Table | What it shows |
-|--:|---|---|---|
-| 40 | **Matrix Scorecard Value** | `Scorecard Column` | Returns Actual, Target, Ach % or vs PY for each scorecard metric |
+#### 40. Matrix Scorecard Value
 
-<details>
-<summary><b>View DAX code</b></summary>
-
-**Matrix Scorecard Value** · `Scorecard Column`
+**Table:** `Scorecard Column` · **Purpose:** Returns Actual, Target, Ach % or vs PY for each scorecard metric
 
 ```dax
 Matrix Scorecard Value =
@@ -845,8 +1000,6 @@ RETURN
     IF(ISBLANK(Result), BLANK(), FORMAT(Result, F))
 ```
 
-</details>
-
 ## How to Run
 
 1. Clone or download this repository:
@@ -882,3 +1035,7 @@ Suggested repository layout:
 **Vishakha Maisuriya**
 
 GitHub: [vishakhamaisuriya17-hub](https://github.com/vishakhamaisuriya17-hub)
+
+## Repository Link
+
+🔗 [https://github.com/vishakhamaisuriya17-hub/ASIAN-PAINTS-SALES-PERFORMANCE-DASHBOARD](https://github.com/vishakhamaisuriya17-hub/ASIAN-PAINTS-SALES-PERFORMANCE-DASHBOARD)
